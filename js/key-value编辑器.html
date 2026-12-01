@@ -5,12 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>key-value编辑器</title>
+  <style>
+    input {
+      border: none;
+      border-bottom: 1px solid black;
+    }
+  </style>
 </head>
 
 <body>
   <div id="app">
     {{ message }}
-    <keyvalue>000</keyvalue>
+    <keyvalue></keyvalue>
   </div>
 
   <script type="module">
@@ -24,15 +30,32 @@
       }
     })
     app.component('keyvalue', {
-      props:{},
-      template:`
-        <map-input v-model="somemap">{{ key }} {{ value }}</map-input>
+      props: {},
+      template: /*html*/`
+        <div>
+          <div v-for="(list, index) in lists">
+            <input type="text" v-model="list.key"> : <input type="text" v-model="list.value">
+            <button @click="removerow(index)"> - </button>
+            </div>
+          <button @click="addrow()"> + </button>
+          </div>
       `,
       data() {
-        
+        return {
+          lists: [
+            {key: '1', value: '1'},
+            {key: '2', value: '2'},
+            {key: '3', value: '3'},
+          ],
+        }
       },
       methods: {
-        
+        addrow() {
+          this.lists.push({key: '', value: ''})
+        },
+        removerow(index) {
+          this.lists.splice(index, 1)
+        },
       },
       computed: {
 
