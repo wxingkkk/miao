@@ -40,12 +40,12 @@
           </li>
         </ul>
         <footer>
-          <!-- v-show切换CSS的display属性，切换速度快；v-if会反复销毁和重建DOM元素，性能开销大 -->
           <span class="todocount"><span>{{  remaincount }}</span> item{{remaincount === 1 ? '' : 's'}} left</span>
           <label><input type="radio" v-model="filter" value="all">All</label>
           <label><input type="radio" v-model="filter" value="active">Active</label>
           <label><input type="radio" v-model="filter" value="completed">Completed</label>
-          <button class="clearcompleted" @click="clearcompleted">Clear completed</button>
+          <!-- v-show切换CSS的display属性，切换速度快；v-if会反复销毁和重建DOM元素，性能开销大 -->
+          <button class="clearcompleted" @click="clearcompleted" v-show="todos.some(it => it.completed === true)">Clear completed</button>
         </footer>
       </div>
       `,

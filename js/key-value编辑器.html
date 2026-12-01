@@ -8,7 +8,10 @@
 </head>
 
 <body>
-  <div id="app">{{ message }}</div>
+  <div id="app">
+    {{ message }}
+    <keyvalue>000</keyvalue>
+  </div>
 
   <script type="module">
     import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
@@ -23,10 +26,10 @@
     app.component('keyvalue', {
       props:{},
       template:`
-        <map-input v-model="somemap"></map-input>
+        <map-input v-model="somemap">{{ key }} {{ value }}</map-input>
       `,
       data() {
-
+        
       },
       methods: {
         
