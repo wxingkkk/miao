@@ -9,6 +9,7 @@
     body {
       background-color: gray;
     }
+
     .tab-list {
       display: flex;
       list-style: none;
@@ -28,7 +29,7 @@
     let app = createApp({
       template: /*html*/`
       <div>
-        <tabs activeKey="2" :items="itemssssssssss"></tabs>
+        <tabs activeKey="2" :items="itemssssssssss" @tab-click="tabclick"></tabs>
       </div>
       `,
       data() {
@@ -53,7 +54,9 @@
         }
       },
       methods: {
-
+        tabclick(key) {
+          console.log("收到了", key)
+        }
       },
       computed: {
 
@@ -69,11 +72,14 @@
           type: String,
           default: "1",
         },
+        // emit: ['tab-click'],
       },
+      // emit: ['tab-click'],
+      emits: ['tab-click'],
       template: /*html*/`
         <ul class="tab-list">
           <li v-for="(item, index) in items" :key="item.key" :class="{active : currentKey === item.key}">
-            <button @click="change(item.key)">{{ item.label }}</button>
+            <button @click="change(item.key); $emit('tab-click', item.key)"># {{ item.label }}</button>
           </li>
         </ul>
         <div>
@@ -90,7 +96,10 @@
           if (key !== this.currentKey) {
             this.currentKey = key
           }
-        }
+        },
+        // tabclick(key) {
+        //   console.log("收到了", key)
+        // }
       },
       computed: {
         currentContent() {

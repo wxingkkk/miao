@@ -19,7 +19,7 @@
         <div><counter :step="4"></counter></div>
         <div><counter :start="5"></counter></div>
         <div><counter></counter></div>
-        <radios :slides="images" autoplay :interval="500" style="font-size:100px"></radios>
+        <radios :slides="images" autoplay :interval="500" style="font-size:100px" @lunbotu="submit"></radios>
       </div>
       `,
       data() {
@@ -37,7 +37,9 @@
         }
       },
       methods: {
-
+        submit(i) {
+          console.log(i)
+        },
       },
       computed: {
 
@@ -92,6 +94,7 @@
           default: 2000,
         },
       },
+      emits: ['lunbotu'],
       template: `
         <div style="color:red" class="border w-[600px] h-[200px] relative">
           <button @click="prev" class="absolute top-1/2 -translate-y-1/2 left-2 bg-white/80">prev</button>
@@ -113,14 +116,15 @@
           if (this.i === -1) {
             this.i = this.slides.length - 1
           }
+          this.$emit('lunbotu', this.i)
         },
         next() {
           this.i++
           if (this.i === this.slides.length) {
             this.i = 0
           }
+          this.$emit('lunbotu', this.i)
         },
-
       },
       mounted() {
         if (this.autoplay) {

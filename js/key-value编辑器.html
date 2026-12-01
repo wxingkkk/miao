@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>key-value编辑器</title>
+</head>
+
+<body>
+  <div id="app">{{ message }}</div>
+
+  <script type="module">
+    import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+
+    let app = createApp({
+      data() {
+        return {
+          message: 'Hello Vue!'
+        }
+      }
+    })
+    app.component('keyvalue', {
+      props:{},
+      template:`
+        <map-input v-model="somemap"></map-input>
+      `,
+      data() {
+
+      },
+      methods: {
+        
+      },
+      computed: {
+
+      },
+    })
+    app.mount('#app')
+  </script>
+</body>
+
+</html>
