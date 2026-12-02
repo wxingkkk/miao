@@ -8,7 +8,10 @@
 </head>
 
 <body>
-  <div id="app">{{ message }}</div>
+  <div id="app">
+    <dateselect v-model="birthday"></dateselect>
+    <p>{{ birthday }}</p>
+  </div>
 
   <script type="module">
     import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
@@ -16,12 +19,47 @@
     let app = createApp({
       data() {
         return {
-          message: 'Hello Vue!'
+          birthday: new Date(),
         }
-      }
+      },
+      methods: {
+
+      },
     })
+    let two = n => String(n).padStart(2, '0')
     app.component('dateselect', {
-      
+      props: ['modelValue'],
+      emits: ['update:modelValue'],
+      template: /*html*/`
+        <div>
+          <input type="date" v-model="datestring">
+          </div>
+      `,
+      data() {
+        return {
+
+        }
+      },
+      methods: {
+
+      },
+      computed: {
+        datestring: {
+          get() {
+            let year = this.modelValue.getFullYear()
+            let month = two(this.modelValue.getMonth() + 1)
+            let date = two(this.modelValue.getDate())
+            let str = `${year}-${month}-${date}`
+            return str
+          },
+          set(val) {
+            this.$emit('update:modelValue', new Date(val))
+          },
+        }
+      },
+      mounted() {
+
+      },
     })
     app.mount('#app')
   </script>
