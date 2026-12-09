@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>todos-setup</title>
+  <style>
+    body {
+      background-color: green;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    import { createApp, ref, computed, watch, onMounted, } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+
+    let app = createApp({
+      setup() {
+        let todosTitle = ref('https://ip.sb')
+        let todos = ref([])
+        let newtext = ref("")
+        let all = ref(false)
+        let current = ref("all")
+        function addtodo() {
+          let todoo = {
+            text: newtext.value,
+            torf: false,
+          }
+          todos.value.push(todoo)
+          updateAll()
+          newtext.value = ""
+        }
+        function todoremove(index) {
+          todos.value.splice(index, 1)
+          updateAll()
+        }
+        function alldone() {
+          if (all.value) {
+            todos.value.forEach((item, index) => {
+              item.torf = false
+            })
+          } else {
+            todos.value.forEach((item, index) => {
+              item.torf = true
+            })
+          }
+        }
+        function single() {
+          return todos.value.every((item) => {
+            return item.torf === true
+          })
+        }
+        function updateAll() {
+          all.value = single()
+        }
+        let remaincount = computed(() => {
+          return todos.value.filter((item) => {
+            return item.torf === false
+          }).length
+        })
+        let show = computed(() => {
+          return todos.value.length > 0
+        })
+        let filteredTodos = computed(() => {
+          if (current.value === "all") {
+            return todos.value
+          } else if (current.value === 'active') {
+            return todos.value.filter((item) => {
+              return item.torf === false
+            })
+          } else {
+            return todos.value.filter((item) => {
+              return item.torf === true
+            })
+          }
+        })
+        function clear() {
+          return todos.value = todos.value.filter((item) => {
+            return item.torf === false
+          })
+          updateAll()
+        }
+        return {
+          todosTitle,
+          todos,
+          newtext,
+          addtodo,
+          todoremove,
+          alldone,
+          all,
+          updateAll,
+          remaincount,
+          show,
+          current,
+          filteredTodos,
+          clear,
+        }
+      },
+      template: /*html*/`
+      <div>
+        <div>
+          <a :href="todosTitle" target="blank">todosTitle</a>
+        </div>
+        <input type="checkbox" v-model="all" @click="alldone">
+        <input type="text" placeholder="What needds to be done?" class="border border-red-300"  v-model="newtext" @keyup.enter="addtodo">
+        <ul>
+          <li v-for="(item, index) in filteredTodos">
+            <input type="checkbox" v-model="item.torf" @change="updateAll">
+            {{ item.text }}
+            <button type="button" class="border bg-blue-300 hover:bg-red-500" @click="todoremove(index)">删除</button>
+          </li>
+        </ul>
+        <footer v-if="show > 0" class="border w-120 flex">
+          <span class="flex-1 hover:bg-red-500">{{ remaincount }} item{{ remaincount === 1 ? '' : "s"}} left</span>
+          <div class="flex-2">
+            <label class="hover:bg-red-500" for=""><input type="radio" v-model="current" value="all">All</label>
+            <label class="hover:bg-red-500" for=""><input type="radio" v-model="current" value="active">Active</label>
+            <label class="hover:bg-red-500" for=""><input type="radio" v-model="current" value="completed">Completed</label>
+          </div>
+          <button for="" class="bg-blue-300 flex-1 hover:bg-red-500" @click="clear">Clear completed</button>
+        </footer>
+      </div>
+      `,
+    })
+    window.vm = app.mount('#app')
+  </script>
+</body>
+
+</html>
