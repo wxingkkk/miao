@@ -26,8 +26,10 @@
         let newtext = ref("")
         let all = ref(false)
         let current = ref("all")
+        let nextId = 1
         function addtodo() {
           let todoo = {
+            id:nextId++,
             text: newtext.value,
             torf: false,
           }
@@ -35,7 +37,10 @@
           updateAll()
           newtext.value = ""
         }
-        function todoremove(index) {
+        function todoremove(id) {
+          let index = todos.value.findIndex((item) => {
+            return item.id === id
+          })
           todos.value.splice(index, 1)
           updateAll()
         }
@@ -80,7 +85,7 @@
           }
         })
         function clear() {
-          return todos.value = todos.value.filter((item) => {
+          todos.value = todos.value.filter((item) => {
             return item.torf === false
           })
           updateAll()
@@ -109,10 +114,10 @@
         <input type="checkbox" v-model="all" @click="alldone">
         <input type="text" placeholder="What needds to be done?" class="border border-red-300"  v-model="newtext" @keyup.enter="addtodo">
         <ul>
-          <li v-for="(item, index) in filteredTodos">
+          <li v-for="(item, index) in filteredTodos" :key="item.id">
             <input type="checkbox" v-model="item.torf" @change="updateAll">
             {{ item.text }}
-            <button type="button" class="border bg-blue-300 hover:bg-red-500" @click="todoremove(index)">删除</button>
+            <button type="button" class="border bg-blue-300 hover:bg-red-500" @click="todoremove(item.id)">删除</button>
           </li>
         </ul>
         <footer v-if="show > 0" class="border w-120 flex">
