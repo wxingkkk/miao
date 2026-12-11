@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tabsetup</title>
+  <style>
+    body {
+      background-color: gray;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { createApp, ref, computed, watch, onMounted, } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+
+    let app = createApp({
+      setup() {
+        return {
+          itemss: [
+            {
+              key: '1',
+              label: 'Tab 1',
+              children: 'Content of Tab Pane 1',
+            },
+            {
+              key: '2',
+              label: 'Tab 2',
+              children: 'Content of Tab Pane 2',
+            },
+            {
+              key: '3',
+              label: 'Tab 3',
+              children: 'Content of Tab Pane 3',
+            },
+          ],
+        }
+      },
+      template: /*html*/`
+      <div>
+        <tabsetup activeKey="3" :items="itemss"></tabsetup>
+      </div>
+      `,
+    })
+    app.component('tabsetup', {
+      props: {
+        items: {
+          type: Array,
+          required: true,
+        },
+        activeKey: {
+          type: String,
+          default: "1",
+        },
+      },
+      setup(props) {
+        let currentKey = ref(props.activeKey)
+        function change(key) {
+          if (key !== currentKey.value) {
+            currentKey.value = key
+          }
+        }
+        let currentContent = computed(() => {
+          return props.items.find((item) => {
+            return item.key === currentKey.value
+          })
+        })
+        return {
+          currentKey,
+          change,
+          currentContent,
+        }
+      },
+      template: /*html*/`
+        <div>
+          <ul class="tab-list flex gap-2">
+            <li v-for="(item, index) in items" :key="item.key" :class="currentKey === item.key ? 'bg-green-500' : 'bg-gray-200 hover:bg-red-300'" class="border">
+              <button @click="change(item.key); ">#{{ item.label }}</button>
+            </li>
+          </ul>
+          <div>
+            {{ currentContent.children }}
+          </div> 
+        </div>
+      `,
+    })
+    app.mount('#app')
+  </script>
+</body>
+
+</html>
