@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tudolist-split</title>
+  <style>
+    body {
+      background-color: gray;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <div id="app" class="bg-sky-500"></div>
+  <script type="module">
+    import { createApp, ref, computed, watch, onMounted, watchEffect,} from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+
+    let app = createApp({
+      setup() {
+
+        return {
+
+        }
+      },
+      template: /*html*/`
+      <div>
+        <todoapp></todoapp>
+      </div>
+      `,
+    })
+    app.component('todoapp', {
+      props: {
+
+      },
+      setup(props, content) {
+        let todos = ref([])
+        watchEffect(() => console.log(todos.value))
+        return {
+          todos,
+        }
+      },
+      template: /*html*/`
+        <div class="m-px">
+          <todoheader v-model="todos"></todoheader>
+          <todolist></todolist>
+          <todofooter></todofooter>
+        </div>
+      `,
+    })
+    app.component('todoheader', {
+      props: ['modelValue'],
+      emits: ['update:modelValue'],
+      setup(props, content) {
+        let todosTitle = ref('https://lodash.com/')
+        let newtext = ref("")
+        let nextId = 1
+        function addtodo() {
+          let todoo = {
+            id: nextId++,
+            text: newtext.value,
+            torf: false,
+          }
+          let newtodos = [...props.modelValue, todoo]
+          content.emit('update:modelValue', newtodos)
+          // updateAll()
+          newtext.value = ""
+        }
+
+        return {
+          todosTitle,
+          newtext,
+          addtodo,
+        }
+      },
+      template: /*html*/`
+        <div>
+          <a :href="todosTitle" target="blank" class="border text-2xl font-bold text-red-100 rounded-sm m-px bg-sky-500 hover:bg-sky-700">一 ,todosTitle</a>
+          <input type="text" placeholder="What needds to be done?" class="border border-red-300"  v-model="newtext" @keyup.enter="addtodo">
+        </div>
+      `,
+    })
+    app.component('todolist', {
+      props: {
+
+      },
+      setup(props, context) {
+
+        return {
+
+        }
+      },
+      template: /*html*/`
+        <div class="bg-blue-300">
+          <input type="checkbox" v-model="all" @click="alldone">
+        </div>
+      `,
+    })
+    app.component('todoitem', {
+      props: {
+
+      },
+      setup(props, content) {
+
+        return {
+
+        }
+      },
+      template: /*html*/`
+        <ul>
+          <li v-for="(item, index) in filteredTodos" :key="item.id">
+            <input type="checkbox" v-model="item.torf" @change="updateAll">
+            {{ item.text }}
+            <button type="button" class="border bg-blue-300 hover:bg-red-500" @click="todoremove(item.id)">删除</button>
+          </li>
+        </ul>
+      `,
+    })
+    app.component('todofooter', {
+      props: {
+
+      },
+      setup(props, content) {
+
+        return {
+
+        }
+      },
+      template: /*html*/`
+        <div class="bg-sky-700">
+        
+        </div>
+      `,
+    })
+    app.component('todoLeftcount', {
+      props: {
+
+      },
+      setup(props, content) {
+
+        return {
+
+        }
+      },
+      template: /*html*/`
+        <span class="flex-1 hover:bg-red-500">{{ remaincount }} item{{ remaincount === 1 ? '' : "s"}} left</span>
+      `,
+    })
+    app.component('todoselect', {
+      props: {
+
+      },
+      setup(props, content) {
+
+        return {
+
+        }
+      },
+      template: /*html*/`
+        <div class="flex-2">
+          <label class="hover:bg-red-500" for=""><input type="radio" v-model="current" value="all">All</label>
+          <label class="hover:bg-red-500" for=""><input type="radio" v-model="current" value="active">Active</label>
+          <label class="hover:bg-red-500" for=""><input type="radio" v-model="current" value="completed">Completed</label>
+        </div>
+      `,
+    })
+    app.component('todoclear', {
+      props: {
+
+      },
+      setup(props, content) {
+
+        return {
+
+        }
+      },
+      template: /*html*/`
+        <button for="" class="bg-blue-300 flex-1 hover:bg-red-500" @click="clear">Clear completed</button>
+      `,
+    })
+    window.vm = app.mount('#app')
+  </script>
+</body>
+
+</html>
