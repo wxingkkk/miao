@@ -63,6 +63,9 @@
         let newtext = ref("")
         let nextId = 1
         function addtodo() {
+          if (newtext.value === '') {
+            return
+          }
           let todoo = {
             id: nextId++,
             title: newtext.value.trim(),
