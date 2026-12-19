@@ -37,26 +37,60 @@
       },
       setup(props, content) {
         let todos = ref([])
+        let syncALL = ref(false)
+        let syncount = ref(0)
         function todoremove(id) {
           console.log(id)
           todos.value = todos.value.filter(item => item.id !== id)
+          checkAll()
         }
-        watchEffect(() => console.log(todos.value))
+        function toggleAll(all) {
+          if (all) {
+            console.log(1)
+            todos.value.forEach((item, index) => {
+              item.completed = false
+            })
+          } else {
+            console.log(2)
+            todos.value.forEach((item, index) => {
+              item.completed = true
+            })
+          }
+        }
+        function check() {
+          return todos.value.every((item) => {
+            return item.completed === true
+          })
+        }
+        function checkAll() {
+          syncALL.value = check()
+          syncount.value++
+        }
+        watch(
+          todos,
+          () => {
+            return checkAll()
+          }
+        )
         return {
           todos,
           todoremove,
+          toggleAll,
+          checkAll,
+          syncALL,
+          syncount,
         }
       },
       template: /*html*/`
         <div class="m-px">
           <todoheader v-model="todos"></todoheader>
-          <todolist v-model="todos" @remove="todoremove"></todolist>
+          <todolist v-model="todos" @remove="todoremove" @toggle="toggleAll" @singleAll="checkAll" :sync-checked="syncALL" :sync-tick="syncount"></todolist>
           <todofooter></todofooter>
         </div>
       `,
     })
     app.component('todoheader', {
-      props: ['modelValue'],
+      props: ['modelValue',],
       emits: ['update:modelValue'],
       setup(props, content) {
         let todosTitle = ref('https://lodash.com/')
@@ -91,20 +125,28 @@
       `,
     })
     app.component('todolist', {
-      props: ['modelValue'],
-      emits: ['update:modelValue', 'remove'],
+      props: ['modelValue', 'syncChecked', 'syncTick'],
+      emits: ['update:modelValue', 'remove', 'toggle', 'singleAll'],
       setup(props, context) {
-
+        let all = ref(false)
+        watch(
+          () => {
+            return props.syncTick
+          },
+          () => {
+            return all.value = props.syncChecked
+          }
+        )
         return {
-
+          all,
         }
       },
       template: /*html*/`
         <div class="bg-blue-300">
-          <input type="checkbox">
+          <input type="checkbox" v-model="all" @click="$emit('toggle', all)">
           <ul>
             <li class="" v-for="(item, index) in modelValue">
-              <todoitem v-model="item" @remove="$emit('remove', $event)"></todoitem>
+              <todoitem v-model="item" @remove="$emit('remove', $event)" @singleAll="$emit('singleAll', all)"></todoitem>
             </li>
           </ul>
         </div>
@@ -112,7 +154,7 @@
     })
     app.component('todoitem', {
       props: ['modelValue'],
-      emits: ['remove'],
+      emits: ['remove', 'singleAll'],
       setup(props, content) {
 
         return {
@@ -121,9 +163,9 @@
       },
       template: /*html*/`
         <ul>
-          <input type="checkbox">
+          <input type="checkbox" v-model="modelValue.completed" @change="$emit('singleAll', modelValue.completed)">
           {{ modelValue.title }}
-          <button type="button" class="border bg-blue-300 hover:bg-red-500" @click="$emit('remove', modelValue.id)">删除</button>
+          <button type="button" class="border bg-blue-300 hover:bg-red-500" @click="$emit('remove', modelValue.id)" @change="$emit('singleAll', modelValue.completed)">删除</button>
         </ul>
       `,
     })
