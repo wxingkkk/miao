@@ -19,10 +19,20 @@ export const useTodoStore = defineStore('todos', () => {
     todos.value.forEach((item) => item.completed = nextvalue)
     console.log(todos.value)
   }
+  const leftCount = computed(
+    () => todos.value.filter((item) => item.completed === false).length
+  )
+  function clear() {
+    todos.value = todos.value.filter((item) => item.completed === false)
+  }
+  const visible = ref('all')
   return {
     todos,
     addtodo,
     isAllcompleted,
     toggleAll,
+    leftCount,
+    clear,
+    visible,
   }
 })

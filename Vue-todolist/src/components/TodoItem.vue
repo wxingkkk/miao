@@ -9,10 +9,10 @@ function removeTodo(id) {
 </script>
 
 <template>
-  <li>
+  <li :class="{active: !item.completed, completed: item.completed}">
     <input type="checkbox" v-model="item.completed">
     {{ item.title }}
-    <button type="button" class="" @click="removeTodo(item.id)">删除</button>
+    <button type="button" class="" @click="removeTodo(item.id)">&times;</button>
   </li>
 </template>
 
