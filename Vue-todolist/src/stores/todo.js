@@ -10,5 +10,19 @@ export const useTodoStore = defineStore('todos', () => {
       completed: false,
     })
   }
-  return { todos, addtodo, }
+  const isAllcompleted = computed(
+    () => todos.value.length > 0 && todos.value.every((item) => item.completed === true)
+  )
+  function toggleAll() {
+    console.log(todos.value)
+    const nextvalue = !isAllcompleted.value
+    todos.value.forEach((item) => item.completed = nextvalue)
+    console.log(todos.value)
+  }
+  return {
+    todos,
+    addtodo,
+    isAllcompleted,
+    toggleAll,
+  }
 })
