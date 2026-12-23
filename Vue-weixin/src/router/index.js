@@ -4,7 +4,8 @@ import LianxirenView from '../views/LianxirenView.vue'
 import FaxianView from '../views/FaxianView.vue'
 import WoView from '../views/WoView.vue'
 import PengyouquanView from '@/views/PengyouquanView.vue'
-import HomeView from '@/views/homeView.vue'
+import HomeView from '@/views/HomeView.vue'
+import ChatView from '@/views/ChatView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -39,6 +40,11 @@ const router = createRouter({
       path: '/pengyouquan',
       name: '朋友圈',
       component: PengyouquanView,
+    },
+    {
+      path: '/chat/:value',
+      name: '聊天',
+      component: ChatView,
     },
   ],
 })

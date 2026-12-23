@@ -4,7 +4,7 @@ import { RouterLink, RouterView } from 'vue-router'
 
 <template>
   <div class="flex flex-col bg-gray-500 w-80 h-160">
-    <RouterView class="h-full" />
+    <RouterView class="flex-1" />
     <nav class="flex flex-row justify-around ">
       <RouterLink to="/">微信</RouterLink>
       <RouterLink to="/lianxiren">联系人</RouterLink>
