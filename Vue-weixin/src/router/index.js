@@ -4,32 +4,32 @@ import LianxirenView from '../views/LianxirenView.vue'
 import FaxianView from '../views/FaxianView.vue'
 import WoView from '../views/WoView.vue'
 import PengyouquanView from '@/views/PengyouquanView.vue'
-import Home from '@/views/home.vue'
+import HomeView from '@/views/homeView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
     {
-      path: '/home',
-      component: Home,
+      path: '/',
+      component: HomeView,
       children: [
         {
-          path: '/',
+          path: '',
           name: '微信',
           component: WeiXinView,
         },
         {
-          path: '/lianxiren',
+          path: 'lianxiren',
           name: '联系人',
           component: LianxirenView,
         },
         {
-          path: '/faxian',
+          path: 'faxian',
           name: '发现',
           component: FaxianView,
         },
         {
-          path: '/wo',
+          path: 'wo',
           name: '我',
           component: WoView,
         },
